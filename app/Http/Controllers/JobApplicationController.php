@@ -72,7 +72,7 @@ class JobApplicationController extends Controller
         $webhookUrl = config('services.n8n.webhook_url', 'https://n8n.allisfree.online/webhook-test/laravel-cv-submit');
 
         try {
-            $filePath = Storage::path('public/' . $application->cv_path);
+            $filePath = Storage::disk('public')->path($application->cv_path);
             
             if (!file_exists($filePath)) {
                 \Log::error('CV file not found at: ' . $filePath);
